@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a problem with the ESPHome Telly remote.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check for an existing issue before filing a new one. Remove Wi-Fi credentials, API keys, OTA passwords, pairing codes, and private network details from anything you paste.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Build or installation
+        - Bluetooth pairing or reconnection
+        - Bluetooth buttons
+        - Infrared buttons
+        - Home Assistant entities
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: esp32-board
+    attributes:
+      label: ESP32 board
+      description: Include the board model and whether you installed the optional IR package.
+      placeholder: XIAO Smart IR Mate (ESP32-C3) with the IR package
+    validations:
+      required: true
+
+  - type: input
+    id: esphome-version
+    attributes:
+      label: ESPHome version
+      placeholder: '2026.11.3'
+    validations:
+      required: true
+
+  - type: input
+    id: telly-version
+    attributes:
+      label: Telly model and software version
+      description: Include both if you can find them in the TV settings.
+      placeholder: TY55_1, software version 1.10.2
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      description: Enter the release tag or commit you installed, if known.
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe what you expected and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a remote problem, include the button you pressed and whether Telly BLE Ready was on at the time.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant ESPHome logs
+      description: Paste the build error or the device log around the problem, with sensitive values removed.
+      render: text
