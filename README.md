@@ -2,7 +2,7 @@
 
 Control a Telly TV from Home Assistant over Bluetooth Low Energy (BLE). The ESPHome device pairs with the TV as a remote and exposes all 18 TYRC-1 buttons in Home Assistant, including the top and bottom screen selectors. The package also adds a dedicated **Sleep** button.
 
-The red Telly button sends the Assistant key only. An optional IR package adds the 18 infrared buttons from the TYRC-1 for the XIAO Smart IR Mate. The IR Mate's device configuration provides the transmitter and its IR learning controls.
+An optional IR package adds the 18 infrared buttons from the TYRC-1 for the XIAO Smart IR Mate. The IR Mate's device configuration provides the transmitter and its IR learning controls.
 
 ## Requirements
 
@@ -58,6 +58,14 @@ The remote buttons appear on the ESPHome device page. Add them to a dashboard or
 When you include the IR package, Home Assistant shows a second set of buttons named **Telly Power**, **Telly Volume Down**, and so on. Use them directly or set up a dashboard or automation to pick IR when **Telly BLE Ready** is off.
 
 On the tested Telly, the Bluetooth link stays connected in standby. While **Telly BLE Ready** is on, a Bluetooth-only setup can send **Telly BLE Power** from Home Assistant. Keep **Telly BLE Pair** accessible on your dashboard for pairing.
+
+### Telly Voice Assistant
+
+**Telly BLE Red Button** and **Telly Red Button** send the red Voice Assistant key over Bluetooth and IR, respectively. With either button, the TV listens for audio from the handheld remote. The ESPHome device sends the key press only, so speaking into the TV after pressing the button won't register.
+
+On the tested Telly, pairing the ESP32 unpairs the original remote from Bluetooth. The original remote still sends IR button presses, and its microphone requires a Bluetooth connection.
+
+To use Telly's built-in microphone, say **Hey Telly** with hands-free voice enabled while the Smart Display is on. This works with both displays on or with only the Smart Display on. If both displays are asleep, wake the Telly first. [Telly Voice Assistant guide](https://telly.zendesk.com/hc/en-us/articles/32723532951188-How-to-Use-the-Telly-Voice-Assistant)
 
 ## Credits
 
