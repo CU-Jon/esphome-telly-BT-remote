@@ -1,0 +1,148 @@
+# Optional IR buttons for the TYRC-1 remote. Use the transmitter in the device YAML.
+substitutions:
+  telly_ir_transmitter_id: my_transmitter
+
+button:
+  - platform: template
+    name: Telly Power
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xFF00
+
+  - platform: template
+    name: Telly Input
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0x9F60
+
+  - platform: template
+    name: Telly Home
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xA35C
+
+  - platform: template
+    name: Telly Back
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xE619
+
+  - platform: template
+    name: Telly Menu
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xDC23
+
+  - platform: template
+    name: Telly Red Button
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xA758
+
+  - platform: template
+    name: Telly Top Screen
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xA956
+
+  - platform: template
+    name: Telly Bottom Screen
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xA857
+
+  - platform: template
+    name: Telly Up
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xA659
+
+  - platform: template
+    name: Telly Down
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xAE51
+
+  - platform: template
+    name: Telly Left
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xAB54
+
+  - platform: template
+    name: Telly Right
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xEA15
+
+  - platform: template
+    name: Telly OK
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xAA55
+
+  - platform: template
+    name: Telly Mute
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xBE41
+
+  - platform: template
+    name: Telly Volume Up
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xB748
+
+  - platform: template
+    name: Telly Volume Down
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0xF40B
+
+  - platform: template
+    name: Telly A
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0x9E61
+
+  - platform: template
+    name: Telly B
+    on_press:
+      - remote_transmitter.transmit_nec:
+          transmitter_id: ${telly_ir_transmitter_id}
+          address: 0xFE02
+          command: 0x9D62

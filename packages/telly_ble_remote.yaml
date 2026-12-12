@@ -1,0 +1,141 @@
+# Include this package from the working IR Mate node. Paths are relative to that node's YAML.
+esphome:
+  min_version: 2026.11.3
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [telly_ble_remote]
+
+esp32_ble:
+  id: telly_ble_radio
+  name: BT38B
+  max_connections: 1
+  io_capability: display_yes_no
+  auth_req_mode: sc_bond
+
+esp32_ble_server:
+  id: telly_ble_server
+  ble_id: telly_ble_radio
+  appearance: 0x0180
+  max_clients: 1
+  pairing_enabled: false
+  services:
+    - uuid: "180A"  # Device Information
+      characteristics:
+        - uuid: "2A50"  # PnP ID used by the TV to choose the Telly key map
+          read: true
+          value: [0x01, 0x01, 0x2D, 0x17, 0x50, 0x00, 0x00]
+
+    - uuid: "180F"  # Battery Service
+      characteristics:
+        - uuid: "2A19"
+          read: true
+          value: [100]  # USB-powered remote
+
+    - uuid: "1812"  # HID over GATT
+      characteristics:
+        - uuid: "2A4A"  # HID Information, version 1.11, normally connectable
+          read: true
+          read_encrypt: true
+          value: [0x11, 0x01, 0x00, 0x02]
+
+        - uuid: "2A4B"  # HID Report Map
+          read: true
+          read_encrypt: true
+          value:
+            - 0x05  # Usage Page (Consumer)
+            - 0x0C
+            - 0x09  # Usage (Consumer Control)
+            - 0x01
+            - 0xA1  # Collection (Application)
+            - 0x01
+            - 0x85  # Report ID
+            - 0x01
+            - 0x15  # Logical Minimum = 0
+            - 0x00
+            - 0x26  # Logical Maximum = 0x03FF
+            - 0xFF
+            - 0x03
+            - 0x19  # Usage Minimum = 0
+            - 0x00
+            - 0x2A  # Usage Maximum = 0x03FF
+            - 0xFF
+            - 0x03
+            - 0x75  # Report Size = 16
+            - 0x10
+            - 0x95  # Report Count = 1
+            - 0x01
+            - 0x81  # Input (Data, Array, Absolute)
+            - 0x00
+            - 0xC0  # End Collection
+
+        - uuid: "2A4C"  # HID Control Point
+          write_no_response: true
+          write_encrypt: true
+          value: [0]
+
+        - uuid: "2A4D"  # HID Input Report
+          id: telly_ble_input_report
+          read: true
+          read_encrypt: true
+          notify: true
+          value: [0, 0]
+          descriptors:
+            - uuid: "2902"  # Client Characteristic Configuration
+              id: telly_ble_subscription
+              max_length: 2
+              value: [0, 0]
+            - uuid: "2908"  # Report Reference, ID 1, Input
+              write: false
+              value: [0x01, 0x01]
+
+telly_ble_remote:
+  ble_id: telly_ble_radio
+  server_id: telly_ble_server
+  report_id: telly_ble_input_report
+  subscription_id: telly_ble_subscription
+  pair_button:
+    name: Telly BLE Pair
+  sleep_button:
+    name: Telly BLE Sleep
+  commands:
+    power:
+      name: Telly BLE Power
+    input:
+      name: Telly BLE Input
+    home:
+      name: Telly BLE Home
+    back:
+      name: Telly BLE Back
+    menu:
+      name: Telly BLE Menu
+    red_button:
+      name: Telly BLE Red Button
+    top_screen:
+      name: Telly BLE Top Screen
+    bottom_screen:
+      name: Telly BLE Bottom Screen
+    up:
+      name: Telly BLE Up
+    down:
+      name: Telly BLE Down
+    left:
+      name: Telly BLE Left
+    right:
+      name: Telly BLE Right
+    ok:
+      name: Telly BLE OK
+    mute:
+      name: Telly BLE Mute
+    volume_up:
+      name: Telly BLE Volume Up
+    volume_down:
+      name: Telly BLE Volume Down
+    a:
+      name: Telly BLE A
+    b:
+      name: Telly BLE B
+  ready:
+    name: Telly BLE Ready
